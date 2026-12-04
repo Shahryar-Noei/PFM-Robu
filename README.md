@@ -17,6 +17,16 @@ introduced in the paper:
 
 Both are implemented in `experiments/model_selection/metrics.py` (`biological_boundary_scores`).
 
+![Study design and task-aware indices](assets/study_design.png)
+
+*Study design and task-aware indices. (a) Patches from eight multicentre tasks are embedded by ten
+frozen encoders. Classifiers (logistic regression, RBF-SVM and MLP) are trained on the source
+embeddings, and development-time scores are computed from the source and validation embeddings.
+Scores are compared with the classifiers' outcomes at the rotating target centre on target
+performance, performance drop and encoder selection. (b) Source features define a class direction;
+reference and validation features are projected onto it. SBBM takes the weakest standardised class
+gap within and across centres; WBM averages the two within-centre gaps.*
+
 ## Repository layout
 
 ```
