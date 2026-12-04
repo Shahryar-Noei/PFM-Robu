@@ -1,0 +1,13 @@
+# Class- and centre-balanced splits used in the paper.
+extends: patch_model_selection.yaml
+input_run: null
+parent_output: outputs/patch_benchmark/balanced_probes
+output: outputs/model_selection_balanced
+balancing:
+  mode: class_centre
+  seed: 1729
+  minimum_patches_per_cell: 2
+  # Reject training quotas below 50% of the ideal 60%-training cell budget.
+  minimum_training_retention: 0.5
+# Optional: path to an unbalanced selection run, to write a comparison report.
+comparison_run: null

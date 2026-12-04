@@ -1,0 +1,90 @@
+# Preparation only: no feature extraction, classifier fitting, or metric scoring.
+root: ../..
+output: outputs/patch_benchmark
+metadata: configs/datasets/benchmark_metadata.json
+seeds: [0, 1, 2, 3, 4]
+tcga_ut_resolution: "0"
+minimum_groups_per_class: 5
+minimum_patches_per_class: 50
+source_cv_folds: 3
+source_cv_minimum_folds: 2
+tasks:
+  camelyon:
+    title: Lymph-node metastasis detection
+    adapter: pathorob
+    source: camelyon
+    classes: [normal, tumor]
+    centres: [CWZ, LPON, RST, RUMC, UMCU]
+    note: CAMELYON17 nodes are grouped by patient; CAMELYON16 has slide IDs only.
+  tcga:
+    title: Pan-cancer tissue-of-origin classification
+    adapter: pathorob
+    source: tcga
+    classes: [Breast_invasive_carcinoma, Colon_adenocarcinoma, Lung_adenocarcinoma, Lung_squamous_cell_carcinoma]
+    centres: [Christiana Healthcare, International Genomics Consortium, Roswell Park, University of Pittsburgh]
+    note: Historical panel; IGC is a tissue provider, not one identified hospital.
+  ccrcc:
+    title: Clear-cell renal carcinoma tissue-compartment classification
+    adapter: ccrcc
+    classes: [cancer, normal, stroma]
+    centres: [Helsinki University Hospital, Memorial Sloan Kettering, MD Anderson Cancer Center, University of Pittsburgh]
+    exclude_tcga: [pathorob_archive]
+    note: TCGA patient barcodes; Helsinki uses conservative specimen/slide groups.
+  histopantum_ovarian:
+    title: Ovarian tumour versus non-tumour tissue
+    adapter: histopantum
+    classes: [non-tumour, tumour]
+    centres: [Cedars Sinai, Mayo Clinic, Christiana Healthcare]
+    exclude_tcga: [pathorob_archive, ccrcc_archive]
+    note: Expert-labelled TCGA patches; released images are 224 x 224 pixels.
+  tcgaut_lung:
+    title: Lung adenocarcinoma versus squamous carcinoma
+    adapter: tcgaut
+    cohorts: [Lung_adenocarcinoma, Lung_squamous_cell_carcinoma]
+    classes: [LUAD, LUSC]
+    cohort_labels:
+      Lung_adenocarcinoma: LUAD
+      Lung_squamous_cell_carcinoma: LUSC
+    centres: [Christiana Healthcare, Thoraxklinik at University Hospital Heidelberg, Johns Hopkins, Prince Charles Hospital]
+    exclude_tcga: [pathorob_archive, ccrcc_archive]
+    note: Expert-selected tumour-region crops at resolution 0; inherited case diagnosis.
+  tcgaut_breast:
+    title: Breast invasive ductal versus lobular carcinoma
+    adapter: tcgaut
+    cohorts: [Breast_invasive_carcinoma]
+    classes: [IDC, ILC]
+    clinical_project: TCGA-BRCA
+    clinical_organ: Breast, NOS
+    diagnosis_labels:
+      Infiltrating duct carcinoma, NOS: IDC
+      Lobular carcinoma, NOS: ILC
+      Infiltrating lobular carcinoma, NOS: ILC
+    centres: [Greater Poland Cancer Center, Walter Reed, Mayo Clinic, University of Miami, University of Chicago]
+    exclude_tcga: [pathorob_archive, ccrcc_archive]
+    note: Unambiguous primary invasive breast histology from GDC; inherited by tumour crops.
+  tcgaut_brain:
+    title: Glioblastoma versus lower-grade glioma
+    adapter: tcgaut
+    cohorts: [Glioblastoma_multiforme, Brain_Lower_Grade_Glioma]
+    classes: [GBM, LGG]
+    cohort_labels:
+      Glioblastoma_multiforme: GBM
+      Brain_Lower_Grade_Glioma: LGG
+    centres: [Case Western, Henry Ford Hospital, Mayo Clinic, University of Florida]
+    exclude_tcga: [pathorob_archive, ccrcc_archive]
+    note: Historical TCGA project categories; not current WHO integrated diagnoses or IDH status.
+  tcgaut_endometrial:
+    title: Endometrial endometrioid versus serous carcinoma
+    adapter: tcgaut
+    cohorts: [Uterine_Corpus_Endometrial_Carcinoma]
+    classes: [endometrioid, serous]
+    clinical_project: TCGA-UCEC
+    diagnosis_labels:
+      Endometrioid adenocarcinoma, NOS: endometrioid
+      Endometrioid adenocarcinoma, secretory variant: endometrioid
+      Serous cystadenocarcinoma, NOS: serous
+      Papillary serous cystadenocarcinoma: serous
+      Serous surface papillary carcinoma: serous
+    centres: [Cedars Sinai, Duke, Mayo Clinic, University Health Network]
+    exclude_tcga: [pathorob_archive, ccrcc_archive]
+    note: Unambiguous primary endometrial histology from GDC; inherited by tumour crops.

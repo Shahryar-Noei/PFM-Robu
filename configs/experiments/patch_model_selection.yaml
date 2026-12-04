@@ -1,0 +1,126 @@
+# Base settings for the eight-task, ten-encoder study (extended by the balanced config).
+# input_run points to a completed probe run; replace it with your own run directory.
+root: ../..
+input_run: outputs/patch_benchmark/probes/patch_probes-f2145e65ff0b
+output: outputs/model_selection
+threads: 8
+models: null
+cohorts:
+- camelyon
+- tcga
+- ccrcc
+- histopantum_ovarian
+- tcgaut_lung
+- tcgaut_breast
+- tcgaut_brain
+- tcgaut_endometrial
+seeds: null
+metrics:
+  pathorob:
+    max_patches_per_cell: null
+  class_source: train
+  class_samples_per_class: 128
+  fisher_ridge: 0.001
+  knn_k: 15
+  snd_samples: 1024
+  snd_temperature: 0.05
+  domain_c: 1.0
+  importance_clip: 20.0
+  importance_min_ess_fraction: 0.1
+  max_iter: 2000
+  joint_probe: true
+  mmd_weights:
+  - 0.0
+  - 0.1
+  - 0.5
+  - 1.0
+  - 2.0
+  sensitivity:
+    calibrations:
+    - uncalibrated
+    - validation_temperature
+    temperature_bounds:
+    - 0.1
+    - 10.0
+    pca_components:
+    - 32
+    - 64
+    - 128
+    rbf_scales:
+    - 0.5
+    - 1.0
+    - 2.0
+    linear_mmd: true
+    l2_linear_mmd: true
+  literature:
+    methods:
+    - nuclear_norm
+    - atc_mc
+    - atc_ne
+    - cot
+    - cott
+    - mano
+    - leep
+    calibrations:
+    - uncalibrated
+    - source_temperature
+    - validation_temperature
+    references:
+    - source_reference
+    - validation_geometry
+    temperature_bounds:
+    - 0.1
+    - 10.0
+    transport_samples: 1024
+    mano_p: 4.0
+    mano_eta: 5.0
+  advanced:
+    methods:
+    - logme
+    - hscore_shrinkage
+    - gbc_spherical
+    - gbc_diagonal
+    - probe_agreement
+    - gde_agreement
+    - aline_s
+    - aline_d
+    - frechet_ratio
+    - frechet_log_ratio
+    pca_components: 64
+    samples_per_class: 128
+    floor_samples: 1024
+    floor_repetitions: 5
+    ensemble_size: 5
+    ensemble_train_samples: 4096
+    ensemble_eval_samples: 2048
+  biological_boundary: true
+  biological_boundary_versions:
+  - consensus_margin
+  - radial_mcc
+evaluation:
+  bootstrap_repetitions: 2000
+  bootstrap_seed: 1729
+  tie_tolerance: 1.0e-12
+embedding_config: configs/experiments/patch_embeddings.yaml
+parent_output: outputs/patch_benchmark/probes
+probe:
+  c_values:
+  - 0.01
+  - 0.1
+  - 1.0
+  - 10.0
+  - 100.0
+  cv_folds: 3
+  max_iter: 2000
+  temperature_bounds:
+  - 0.1
+  - 10.0
+geometry:
+  max_samples: 2048
+  pca_components: 64
+  projections: 256
+  ri_k: 51
+  croma_m: 5
+  robustness_samples_per_domain: 1024
+  robustness_max_anchors: 512
+  epsilon: 1.0e-08

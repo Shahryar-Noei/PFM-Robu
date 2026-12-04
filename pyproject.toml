@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pfm-robu"
+version = "0.1.0"
+description = "Selecting pathology foundation models under centre-induced domain shift"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26,<3",
+    "Pillow>=10,<13",
+    "h5py>=3.11,<4",
+    "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+wsi = ["openslide-python>=1.4,<2", "openslide-bin>=4.0,<5"]
+parquet = ["pyarrow>=18,<24"]
+encoders = [
+    # CUDA 13 builds; install with the cu130 index (see README).
+    "torch==2.13.0+cu130", "torchvision==0.28.0+cu130", "timm==1.0.15",
+    "transformers==4.51.3", "safetensors>=0.4,<1", "einops>=0.8,<1", "einops-exts==0.0.4",
+    "fairscale==0.4.13",
+]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+metrics = ["scikit-learn>=1.5,<2", "scipy>=1.13,<2", "threadpoolctl>=3.5,<4"]
+figures = ["matplotlib>=3.9,<4"]
+
+[project.scripts]
+pfm-robu = "pfm_robu.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Statistical analysis code: long formula and label lines; zip/loop style kept as validated.
+"analysis/*" = ["E501", "B905", "B007", "E741", "B023", "E731"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

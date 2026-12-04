@@ -1,0 +1,24 @@
+# Extract the curated retained rows only, never all downloaded images.
+root: ../..
+bundle: outputs/patch_benchmark/prepared-05de8fd291ad
+output: outputs/patch_benchmark/embeddings-05de8fd291ad
+models_dir: Models
+tasks: [camelyon, tcga, ccrcc, histopantum_ovarian, tcgaut_lung, tcgaut_breast, tcgaut_brain, tcgaut_endometrial]
+workers: 8
+chunk_size: 512
+# Existing recipes remain fp32; MUSK follows its official fp16 example.
+# H-optimus-1 and slide encoders are deliberately excluded.
+models:
+  uni2-h: {precision: fp32, batch_size: 8}
+  phikon-v2: {precision: fp32, batch_size: 16}
+  conch-v1.5: {precision: fp32, batch_size: 4}
+  h-optimus-0: {precision: fp32, batch_size: 4}
+  virchow2: {precision: fp32, batch_size: 8}
+  h0-mini: {precision: fp32, batch_size: 16}
+  genbio-pathfm: {precision: fp32, batch_size: 4}
+  kaiko-vitb8: {precision: fp32, batch_size: 16}
+  musk: {precision: fp16, batch_size: 4}
+  ctranspath: {precision: fp32, batch_size: 16}
+# Optional: per-encoder directories of earlier PathoROB embeddings to reuse when they match
+# sample ID, source identity, checkpoint, precision and profile.
+legacy_caches: {}

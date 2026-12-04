@@ -1,0 +1,17 @@
+root: ../..
+dataset:
+  name: camelyon17
+  kind: wsi
+  manifest: manifests/camelyon17.csv
+  read_workers: 4
+  shared_sampling:
+    models_config: configs/experiments/patch_embeddings.yaml
+    count: 2000
+    seed: 2026
+    spacing_um: 28.0
+output: outputs
+models_dir: Models
+tissue:
+  thumbnail_size: 2048
+  min_tissue: 0.5
+  min_brightness: 32

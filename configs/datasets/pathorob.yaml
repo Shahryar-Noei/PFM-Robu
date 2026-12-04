@@ -1,0 +1,10 @@
+root: ../..
+dataset:
+  name: pathorob
+  kind: pathorob
+  path: Data/PathoROB
+  # Preserve published crops; do not claim an unknown physical field of view.
+  tile_policy: preserve
+  source_mpp: null
+output: outputs
+models_dir: Models

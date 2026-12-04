@@ -1,0 +1,7 @@
+# Run directories used by the statistical analysis (README, step 7).
+# Replace each <id> with the directory created by the corresponding pipeline step.
+probes_run: outputs/patch_benchmark/balanced_probes/patch_probes-<id>
+heads_run: outputs/probe_head_comparison_balanced/heads-<id>
+aggregation_ablation: outputs/model_selection_ablation/shared_boundary/balanced
+sampling_ablation: outputs/model_selection_ablation/sampling_weighting_balanced
+output: outputs/analysis
