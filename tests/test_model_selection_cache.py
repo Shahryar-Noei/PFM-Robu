@@ -353,7 +353,7 @@ def test_consolidation_preserves_unmodified_pre_refactor_scores():
             actual[name] is None
             if value is None
             else actual[name] == pytest.approx(value, abs=1e-8, rel=1e-8)
-        ), name
+        ), f"{name}: {actual[name]!r} vs fixture {value!r}"
 
 
 def test_new_mmd_weights_use_cached_scalars_without_loading_features(tmp_path, monkeypatch):
