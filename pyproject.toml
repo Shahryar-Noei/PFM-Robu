@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "pfm-robu"
 version = "0.1.0"
 description = "Selecting pathology foundation models under centre-induced domain shift"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26,<3",
     "Pillow>=10,<13",
@@ -35,7 +35,7 @@ where = ["src"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]

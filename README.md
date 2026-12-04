@@ -37,7 +37,7 @@ tests/                   unit tests (no data or model weights required)
 
 ## Installation
 
-Python ≥ 3.10 on Linux. Encoder inference needs a CUDA GPU; all later steps run on CPU.
+Python ≥ 3.11 on Linux (the experiments used Python 3.12). Encoder inference needs a CUDA GPU; all later steps run on CPU.
 
 ```bash
 python -m venv .venv

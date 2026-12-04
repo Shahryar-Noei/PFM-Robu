@@ -2,6 +2,7 @@ import json
 
 import h5py
 import numpy as np
+import pytest
 from PIL import Image
 
 from pfm_robu.config import RunConfig
@@ -183,7 +184,7 @@ def test_shared_wsi_coordinates_are_identical_across_models_and_resume(tmp_path,
 
 
 def test_cuda_oom_retry_keeps_feature_rows_and_precision(monkeypatch):
-    import torch
+    torch = pytest.importorskip("torch")
 
     from pfm_robu.encoders.local import encode_safe
 
