@@ -46,3 +46,5 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# experiments/ and analysis/ are imported from the repository root.
+pythonpath = ["."]
