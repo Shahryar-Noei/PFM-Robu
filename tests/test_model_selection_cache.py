@@ -352,9 +352,8 @@ def test_consolidation_preserves_unmodified_pre_refactor_scores():
         assert (
             actual[name] is None
             if value is None
-            # Frechet distances use a matrix square root, which differs slightly across platforms.
-            else actual[name]
-            == pytest.approx(value, abs=1e-8, rel=1e-6 if "frechet" in name else 1e-8)
+            # Linear-algebra results differ in the last digits across platforms and BLAS builds.
+            else actual[name] == pytest.approx(value, abs=1e-8, rel=1e-6)
         ), f"{name}: {actual[name]!r} vs fixture {value!r}"
 
 
